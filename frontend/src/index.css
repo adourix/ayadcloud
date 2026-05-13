@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-canvas text-text font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  /* Shimmer skeleton animation */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #13131f 25%,
+      #1e1e2e 50%,
+      #13131f 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s infinite;
+  }
+
+  /* Accent glow border */
+  .glow-border {
+    box-shadow: 0 0 0 1px rgba(0, 229, 176, 0.3), 0 0 20px rgba(0, 229, 176, 0.1);
+  }
+
+  /* Staggered animation delay utilities */
+  .delay-75  { animation-delay: 75ms; }
+  .delay-150 { animation-delay: 150ms; }
+  .delay-225 { animation-delay: 225ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-375 { animation-delay: 375ms; }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #00e5b0 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Scrollable log box */
+.log-box {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  background: #080810;
+  border: 1px solid #1e1e2e;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-y: auto;
+  max-height: 420px;
+  color: #a0a0c0;
+}
+
+.log-box::-webkit-scrollbar { width: 4px; }
+.log-box::-webkit-scrollbar-thumb { background: #2a2a3e; border-radius: 2px; }
